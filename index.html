@@ -131,8 +131,13 @@ h3{margin:0;font-family:var(--display);font-weight:900;font-size:19px;color:var(
         <textarea id="tweet" rows="7" readonly aria-label="つぶやき文"></textarea>
       </details>
     </div>
+    <div class="share" id="articleBox">
+      <span class="tag">くわしい記事</span>
+      <p class="lead">それぞれの副業がなぜこの星の数なのか、副業の選び方を記事にまとめました。</p>
+      <a class="btn" id="article" target="_blank" rel="noopener">くわしい記事はこちら</a>
+      <p class="hint">リベシティのノウハウ図書館の記事です。</p>
+    </div>
     <div class="share">
-      <a class="btn sub" id="article" target="_blank" rel="noopener">くわしい副業の選び方を読む</a>
       <button class="btn sub" id="again" type="button">もう一度診断する</button>
       <p class="count" id="count1" hidden></p>
     </div>
@@ -143,7 +148,7 @@ h3{margin:0;font-family:var(--display);font-weight:900;font-size:19px;color:var(
 
 <script>
 // ここだけ書き換えれば リンク先が変わる
-const ARTICLE_URL = ""; // 副業の選び方記事。公開したら入れる（note版 https://note.com/amoboroboro/n/n3ed7c3867889）。空ならリンクを隠す
+const ARTICLE_URL = "https://library.libecity.com/articles/01M7VH20Z4AAWK6E2TANQZ324D"; // 副業の選び方記事（図書館版・11/30オーナー指定）。空なら「くわしい記事」の枠ごと隠す
 const SHARE_URL = "https://mihimaru0728-spec.github.io/buki-shindan/";   // つぶやき文の最後のURL。図書館の紹介記事を公開したら、その記事のURLに替える（見出し画像がカードで出る）
 const COUNTER_URL = "https://script.google.com/macros/s/AKfycbxkIsn-oD7IdL2XdK-oP0iJ3JcO14aPhuLIsXDsW2QHU8553F_Lo6axZ8rmRBeSKJKOUg/exec"; // 回数を数えるGASのURL（空なら数えない・表示しない）
 
@@ -262,7 +267,7 @@ function showResult(){
   const top3=r.slice(0,3);
   $("tweet").value=`副業の武器えらび診断をやってみました！\n\n1位 ${cardName(r[0])}\n2位 ${cardName(r[1])}\n3位 ${cardName(r[2])}\n\nあなたの副業の武器は？11の質問で2分です。`+(SHARE_URL?`\n${SHARE_URL}`:"");
   $("copied").textContent="押すと、結果の文がコピーされてリベシティのつぶやき画面が開きます。入力欄を長押しして貼り付け、①の画像を付けて投稿してください。";
-  if(ARTICLE_URL) $("article").href=ARTICLE_URL; else $("article").hidden=true;
+  if(ARTICLE_URL) $("article").href=ARTICLE_URL; else $("articleBox").hidden=true;
   $("result").scrollIntoView({behavior:"smooth",block:"start"});
   makeCombo(top3);
   hit(top3, ans.join(""));

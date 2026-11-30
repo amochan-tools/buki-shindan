@@ -266,26 +266,27 @@ function showResult(){
   hit(top3, ans.join(""));
 }
 
-// 1・2・3位を1枚にまとめた画像（1位を大きく、2・3位を下に並べる）
+// 1・2・3位を1枚にまとめた画像（X・つぶやきでそのまま全体が見える横長1200×675。表彰台の並び：左2位・中央1位・右3位）
 let comboBlob=null;
 const loadImg=src=>new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=src;});
 async function makeCombo(ks){
   comboBlob=null; $("combo").removeAttribute("src");
   try{
     const [a,b,c]=await Promise.all(ks.map(k=>loadImg(`cards/${k}.jpg`)));
-    const W=1080,P=36,G=24,HEAD=110,LBL=64,big=W-P*2-260,small=(W-P*2-G)/2;
-    const TOP=P+HEAD+16+LBL, sy=TOP+big+G+LBL, H=sy+small+90;
+    const W=1200,H=675,P=30,G=24,HEAD=74,big=420,small=(W-P*2-G*2-big)/2;
+    const cy=P+HEAD+62, bottom=cy+big, sy=bottom-small;
+    const x2=P, x1=P+small+G, x3=x1+big+G;
     const cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
     g.fillStyle="#EAF4FB";g.fillRect(0,0,W,H);
-    g.fillStyle="#14284B";roundRect(g,P,P,W-P*2,HEAD,24);g.fill();
-    g.fillStyle="#fff";g.font='900 56px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif';g.textAlign="center";g.textBaseline="middle";
-    g.fillText("わたしの副業の武器",W/2,P+HEAD/2+2);
-    rank(g,W/2,TOP-LBL/2,"1位",52);
-    g.drawImage(a,(W-big)/2,TOP,big,big);
-    rank(g,P+small/2,sy-LBL/2,"2位",44);rank(g,P+small+G+small/2,sy-LBL/2,"3位",44);
-    g.drawImage(b,P,sy,small,small);g.drawImage(c,P+small+G,sy,small,small);
-    g.fillStyle="#5a6478";g.font='700 28px "Noto Sans JP","Hiragino Sans",sans-serif';g.textAlign="center";
-    g.fillText("副業の武器えらび診断　あもちゃん",W/2,H-42);
+    g.fillStyle="#14284B";roundRect(g,P,P-6,W-P*2,HEAD,22);g.fill();
+    g.fillStyle="#fff";g.font='900 46px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif';g.textAlign="center";g.textBaseline="middle";
+    g.fillText("わたしの副業の武器",W/2,P-6+HEAD/2+2);
+    rank(g,x1+big/2,cy-30,"1位",46);
+    rank(g,x2+small/2,sy-30,"2位",40);rank(g,x3+small/2,sy-30,"3位",40);
+    g.drawImage(a,x1,cy,big,big);
+    g.drawImage(b,x2,sy,small,small);g.drawImage(c,x3,sy,small,small);
+    g.fillStyle="#5a6478";g.font='700 24px "Noto Sans JP","Hiragino Sans",sans-serif';g.textAlign="center";g.textBaseline="middle";
+    g.fillText("副業の武器えらび診断　あもちゃん",W/2,(bottom+H)/2);
     comboBlob=await new Promise(ok=>cv.toBlob(ok,"image/jpeg",.9));
     $("combo").src=URL.createObjectURL(comboBlob);
   }catch(e){ $("combo").alt="画像を作れませんでした。上のカードを長押しして保存してください。"; }
